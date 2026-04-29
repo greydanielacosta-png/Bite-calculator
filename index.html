@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bite by Night Calculator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e24;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .calculator-container {
+            background-color: #2b2b36;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+            width: 350px;
+        }
+        h2 {
+            text-align: center;
+            color: #ff4757;
+            margin-top: 0;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #a4b0be;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: none;
+            border-radius: 6px;
+            background-color: #1e1e24;
+            color: #fff;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #ff6b81;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #1e1e24;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            min-height: 20px;
+        }
+        hr {
+            border: 1px solid #444;
+            margin: 25px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-container">
+    <h2>Bite by Night VIP Calc</h2>
+
+    <div class="input-group">
+        <label for="baseScraps">Base Scraps Earned:</label>
+        <input type="number" id="baseScraps" placeholder="e.g., 400">
+    </div>
+    <button onclick="calculateVIP()">Calculate VIP Total</button>
+    <div class="result" id="vipResult">VIP Total: 0 Scraps</div>
+
+    <hr>
+
+    <div class="input-group">
+        <label for="scrapGoal">Scrap Goal (Cost of item):</label>
+        <input type="number" id="scrapGoal" placeholder="e.g., 15000">
+    </div>
+    <button onclick="calculateMatches()">Calculate Matches Needed</button>
+    <div class="result" id="matchesResult">Matches Needed: 0</div>
+</div>
+
+<script>
+    // Calculates the 1.5x VIP Boost
+    function calculateVIP() {
+        let base = document.getElementById("baseScraps").value;
+        let vipTotal = Math.floor(base * 1.5);
+        
+        if(base > 0) {
+            document.getElementById("vipResult").innerText = "VIP Total: " + vipTotal + " Scraps";
+        } else {
+            document.getElementById("vipResult").innerText = "Please enter a number.";
+        }
+    }
+
+    // Calculates matches needed based on an average 350 scrap match
+    function calculateMatches() {
+        let goal = document.getElementById("scrapGoal").value;
+        let averageMatch = 350; // Change this if you average higher or lower
+        
+        if(goal > 0) {
+            let matchesNoVIP = Math.ceil(goal / averageMatch);
+            let matchesWithVIP = Math.ceil(goal / (averageMatch * 1.5));
+            
+            document.getElementById("matchesResult").innerHTML = 
+                "No VIP: <b>" + matchesNoVIP + "</b> matches<br>" +
+                "With VIP: <b>" + matchesWithVIP + "</b> matches";
+        } else {
+            document.getElementById("matchesResult").innerText = "Please enter a goal.";
+        }
+    }
+</script>
+
+</body>
+</html>
